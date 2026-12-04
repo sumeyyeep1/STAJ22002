@@ -1,0 +1,19 @@
+healthboard:
+  devices:
+    - name: "Google DNS"
+      group: "Network"
+      host: "8.8.8.8"
+      check-types:
+        - PING
+        - TCP
+      port: 53
+
+    - name: "Web Server"
+      group: "Web"
+      host: "example.com"
+      check-types:
+        - PING
+        - TCP
+        - HTTP
+      port: 443
+      url: "https://example.com"

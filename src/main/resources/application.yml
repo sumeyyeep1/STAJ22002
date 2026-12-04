@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: healthboard
+  config:
+    import: "optional:file:./config/devices.yml"
+
+server:
+  port: 8080
