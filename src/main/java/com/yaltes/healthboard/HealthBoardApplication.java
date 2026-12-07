@@ -18,7 +18,6 @@ public class HealthBoardApplication {
         CheckResult sonuc = checker.check("google.com", 443, 3000);
         System.out.println(sonuc);
         CheckResult sonuc2 = checker.check("google.com", 12345, 3000);
-
         System.out.println(sonuc2);
     }
 }

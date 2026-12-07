@@ -1,35 +1,30 @@
-
 package com.yaltes.healthboard.service;
-
 import com.yaltes.healthboard.check.HttpChecker;
 import com.yaltes.healthboard.check.PingChecker;
 import com.yaltes.healthboard.check.TcpChecker;
 import com.yaltes.healthboard.config.DeviceProperties;
 import com.yaltes.healthboard.model.*;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 @Service
 public class HealthCheckService {
 
     private static final Logger log =
             LoggerFactory.getLogger(HealthCheckService.class);
-
     private static final int TIMEOUT = 3000;
-
     private final PingChecker pingChecker;
     private final HttpChecker httpChecker;
     private final TcpChecker tcpChecker;
     private final DeviceProperties deviceProperties;
-
     // Güncel cihaz durumlarını saklar.
     private final ConcurrentHashMap<String, DeviceHealth> deviceStatuses =
             new ConcurrentHashMap<>();
@@ -46,7 +41,6 @@ public class HealthCheckService {
         this.tcpChecker = tcpChecker;
         this.deviceProperties = deviceProperties;
     }
-
     // Kontrol sonuçlarına göre cihazın genel durumunu belirler.
     private DeviceStatus calculateStatus(List<CheckResult> checks) {
 
@@ -64,15 +58,17 @@ public class HealthCheckService {
 
         return DeviceStatus.DOWN;
     }
-
+public DeviceHealth getDeviceByName(String name){
+        return deviceStatuses.get(name);
+}
     // Tek bir cihazın kontrollerini gerçekleştirir.
     private DeviceHealth checkDevice(DeviceSettings device) {
-
+        long startTime = System.currentTimeMillis();
         List<CheckResult> checks = new ArrayList<>();
 
-        for (CheckType checkType : device.checkTypes()) {
+        for (CheckType checkType : device.checkTypes()) {  //
 
-            switch (checkType) {
+            switch (checkType) {   //checktype türüne göree ilgili kontrolü çalıştırır.
 
                 case PING:
                     checks.add(
@@ -101,6 +97,9 @@ public class HealthCheckService {
         // Bütün kontroller tamamlandıktan sonra genel durum hesaplanır.
         DeviceStatus status = calculateStatus(checks);
 
+        long endTime = System.currentTimeMillis();
+
+        System.out.println("Device :" +device.name() + ", Time:" + (endTime - startTime));
         // Yeni sağlık bilgisi oluşturulur.
         return new DeviceHealth(
                 device.name(),
@@ -113,23 +112,36 @@ public class HealthCheckService {
     }
 
     // Bütün cihazları her 15 saniyede bir kontrol eder.
-    @Scheduled(fixedDelay = 15000)
+    @Scheduled(fixedDelay = 15000) // 15 sn aralıklarla çalışmasını sağlar.
     public void checkAllDevices() {
 
-        for (DeviceSettings device : deviceProperties.devices()) {
+        ExecutorService executorService = Executors.newFixedThreadPool(3);
+        long startTime = System.currentTimeMillis();
 
-            DeviceHealth health = checkDevice(device);
 
-            // Sonuç ConcurrentHashMap içerisine kaydedilir.
-            deviceStatuses.put(device.name(), health);
+   // cihaz listesini dolaşır.
+        for (DeviceSettings device : deviceProperties.devices()) // devices listesindeki elemanları dolaşır.
+         {
+             // cihaz kontrollerini gerçekleştiren metot çalışır.
+//             executorService.submit(() -> {
+                 DeviceHealth health = checkDevice(device);
 
-            log.info("Device: {} | Status: {}",
-                    health.name(), health.status());
+                 // Sonuç ConcurrentHashMap içerisine kaydedilir.
+                 deviceStatuses.put(device.name(), health);
+                 // kontrol sonuçlarını loga yazdırır.
+                 log.info("Device: {} | Status: {}",
+                         health.name(), health.status());
+//             });
+
         }
+        long endTime = System.currentTimeMillis();
+
+        System.out.println("----------"+ (endTime - startTime));
     }
 
+
     // Dışarıdan güncel cihaz durumlarını okumak için kullanılır.
-    public List<DeviceHealth> getAllDeviceStatuses() {
+    public static List<DeviceHealth> getAllDeviceStatuses() {
         return List.copyOf(deviceStatuses.values());
     }
 }

@@ -17,3 +17,13 @@ healthboard:
         - HTTP
       port: 443
       url: "https://example.com"
+
+    - name: "Yaltes Web"
+      group: "Web"
+      host: "yaltes.com"
+      check-types:
+        - PING
+        - TCP
+        - HTTP
+      port: 443
+      url: "https://yaltes.com"
