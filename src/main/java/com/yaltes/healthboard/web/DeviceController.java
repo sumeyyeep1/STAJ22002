@@ -7,7 +7,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
-
 @RestController
 @RequestMapping("/api/devices")
 // bu sınıftaki endpointin ortak başlangıç adresi
@@ -23,15 +22,13 @@ public class DeviceController {
    // healthcheckservice üzerinden metodun döndürdüğü sonuç atanır.
         }
         @GetMapping("/{name}")  //bu adrese get isteği gelirse bu metot çalışacak
-    public DeviceHealth GetDeviceByName(@PathVariable String name ){
+    public ResponseEntity<DeviceHealth> GetDeviceByName(@PathVariable String name ){
         DeviceHealth device = healthCheckService.getDeviceByName(name); // controller aldığı adı servis metoduna gönderiyor
     if (device == null ){
-        return ResponseEntity.notFound().build();
+        return ResponseEntity.notFound().build(); // durum koduyla cevap döndürür.
 
     }
     return ResponseEntity.ok(device);
-
-
     }
 }
 

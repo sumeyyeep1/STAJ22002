@@ -1,9 +1,12 @@
 package com.yaltes.healthboard;
 import com.yaltes.healthboard.check.TcpChecker;
 import com.yaltes.healthboard.model.CheckResult;
+import com.yaltes.healthboard.service.HealthCheckService;
+import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
+import org.springframework.context.annotation.Bean;
 import org.springframework.scheduling.annotation.EnableScheduling;
 
 import java.io.IOException;
@@ -19,5 +22,10 @@ public class HealthBoardApplication {
         System.out.println(sonuc);
         CheckResult sonuc2 = checker.check("google.com", 12345, 3000);
         System.out.println(sonuc2);
+
+        }
+    @Bean
+    CommandLineRunner runSequential(HealthCheckService service) {
+        return args -> service.checkAllDevicesSequential();
     }
 }

@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 @Service
 public class HealthCheckService {
@@ -66,9 +67,8 @@ public DeviceHealth getDeviceByName(String name){
         long startTime = System.currentTimeMillis();
         List<CheckResult> checks = new ArrayList<>();
 
-        for (CheckType checkType : device.checkTypes()) {  //
-
-            switch (checkType) {   //checktype türüne göree ilgili kontrolü çalıştırır.
+        for (CheckType checkType : device.checkTypes()) {
+            switch (checkType) {   //checktype türüne göre ilgili kontrolü çalıştırır.
 
                 case PING:
                     checks.add(
@@ -98,7 +98,7 @@ public DeviceHealth getDeviceByName(String name){
         DeviceStatus status = calculateStatus(checks);
 
         long endTime = System.currentTimeMillis();
-
+    // burada cihaz kontrolünün ne kadar sürdüğü hesaplanır.
         System.out.println("Device :" +device.name() + ", Time:" + (endTime - startTime));
         // Yeni sağlık bilgisi oluşturulur.
         return new DeviceHealth(
@@ -112,18 +112,21 @@ public DeviceHealth getDeviceByName(String name){
     }
 
     // Bütün cihazları her 15 saniyede bir kontrol eder.
-    @Scheduled(fixedDelay = 15000) // 15 sn aralıklarla çalışmasını sağlar.
-    public void checkAllDevices() {
+    //@Scheduled(fixedDelay = 15000) // 15 sn aralıklarla çalışmasını sağlar.
+    public void checkAllDevices() throws InterruptedException {
+//Sabit 3 thread oluşturdu.
+       // ExecutorService executorService = Executors.newFixedThreadPool(3);
+        //Her görev için ayrı thread oluşturdu.
+        ExecutorService executorService =
+                Executors.newVirtualThreadPerTaskExecutor();
+        long startTime = System.currentTimeMillis(); // işlemin başladığı andaki zaman ms cinsinden verir
 
-        ExecutorService executorService = Executors.newFixedThreadPool(3);
-        long startTime = System.currentTimeMillis();
 
 
-   // cihaz listesini dolaşır.
         for (DeviceSettings device : deviceProperties.devices()) // devices listesindeki elemanları dolaşır.
          {
              // cihaz kontrollerini gerçekleştiren metot çalışır.
-//             executorService.submit(() -> {
+          executorService.submit(() -> {
                  DeviceHealth health = checkDevice(device);
 
                  // Sonuç ConcurrentHashMap içerisine kaydedilir.
@@ -131,18 +134,38 @@ public DeviceHealth getDeviceByName(String name){
                  // kontrol sonuçlarını loga yazdırır.
                  log.info("Device: {} | Status: {}",
                          health.name(), health.status());
-//             });
+         });
 
         }
+        executorService.shutdown(); // executor service e artık yeni görev gönderilmeyeceğini belirtir.
+        executorService.awaitTermination(10, TimeUnit.MINUTES); // gönderilen görevlerin tamamlanmasını bekler.
         long endTime = System.currentTimeMillis();
-
+// burada tüm cihazlara görev gönderdikten sonra geçen süre ölçülür sadece, cihaz kontrollerinin bitmesi beklenmez.
         System.out.println("----------"+ (endTime - startTime));
     }
+    public void checkAllDevicesSequential() {
+        long startTime = System.nanoTime();
 
+        for (DeviceSettings device : deviceProperties.devices()) {
+            DeviceHealth health = checkDevice(device);
+            deviceStatuses.put(device.name(), health);
 
-    // Dışarıdan güncel cihaz durumlarını okumak için kullanılır.
-    public static List<DeviceHealth> getAllDeviceStatuses() {
+            log.info("Device: {} | Status: {}",
+                    health.name(), health.status());
+        }
+
+        long endTime = System.nanoTime();
+
+        System.out.println("Sequential duration: "
+                + (endTime - startTime) / 1_000_000 + " ms");
+    }
+
+    // Tüm cihaz bilgileri listeye aktarılır.
+    public  List<DeviceHealth> getAllDeviceStatuses() {
         return List.copyOf(deviceStatuses.values());
+        // burada deviceStatuses static bir değişken değil ve nesne üzerinden çağırılır.
+        // java nesneye ait metot çalışırken onun hangi nesneye ait olduğunu bilir.Bu nedenle healthCheckService nesnesini yazmamıza gerek yok .
+
     }
 }
 
