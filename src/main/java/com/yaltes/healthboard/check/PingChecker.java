@@ -2,9 +2,10 @@ package com.yaltes.healthboard.check;
 import com.yaltes.healthboard.model.CheckResult;
 import com.yaltes.healthboard.model.CheckType;
 import org.springframework.stereotype.Component;
-
 import java.net.InetAddress;
 import java.io.IOException;
+import java.net.UnknownHostException;
+
 @Component
 public class PingChecker {
     //ping kontrolü yapacak metot tanımlıyoruz.
@@ -34,7 +35,19 @@ public class PingChecker {
                 );
             }
 
-        } catch (IOException e) {
+        }
+        catch (UnknownHostException e) {
+            long responseTime = System.currentTimeMillis() - startTime;
+            System.out.println("UnknownHostException yakalandı");
+            return new CheckResult(
+                    CheckType.TCP,
+                    host ,
+                    false,
+                    responseTime,
+                    "Hostname çözümlenemedi: " + host
+            );
+        }
+        catch (IOException e) {
             long responseTime = System.currentTimeMillis() - startTime;
             return new CheckResult(
                     CheckType.PING,

@@ -4,10 +4,8 @@ import com.yaltes.healthboard.model.CheckType;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
-import java.net.ConnectException;
-import java.net.InetSocketAddress;
-import java.net.Socket;
-import java.net.SocketTimeoutException;
+import java.net.*;
+
 @Component
 public class TcpChecker {
     public CheckResult check(String host, int port, int timeout){
@@ -25,6 +23,7 @@ public class TcpChecker {
                     "Connection successful"
             );
         }
+        //Bağlantı belirlenen süre içinde kurulamazsa
         catch(SocketTimeoutException e){
             long responseTime = System.currentTimeMillis() - startTime;
          return new CheckResult(
@@ -32,8 +31,19 @@ public class TcpChecker {
                  host+":"+port,
                  false,
                  responseTime,
-                 "Bağlantı kurulamadı."
+                 "Bağlantı kurulamadı." + e.getMessage()
          );
+        }
+        catch (UnknownHostException e) {
+            long responseTime = System.currentTimeMillis() - startTime;
+            System.out.println("UnknownHostException yakalandı");
+            return new CheckResult(
+                    CheckType.TCP,
+                    host + ":" + port,
+                    false,
+                    responseTime,
+                    "Hostname çözümlenemedi: " + host
+            );
         }
         catch(ConnectException e){
             long responseTime = System.currentTimeMillis() - startTime;
@@ -42,7 +52,7 @@ public class TcpChecker {
                     host+":"+port,
                     false,
                     responseTime,
-                    "Bağlantı reddedildi."
+                    "Bağlantı reddedildi."+ e.getMessage()
             );
         }
         catch(IOException e){
@@ -52,7 +62,7 @@ public class TcpChecker {
                     host+":"+port,
                     false,
                     responseTime,
-                    "Bağlantı kurulamadı."
+                    "Bağlantı kurulamadı."+ e.getMessage()
             );
         }
 

@@ -16,7 +16,6 @@ import org.springframework.stereotype.Component;
         {
 
             System.out.println("Healthboard başlatıldı!");
-            System.out.println(deviceConfig.devices());
         }
     }
 

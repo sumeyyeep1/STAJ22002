@@ -20,12 +20,10 @@ public class HealthBoardApplication {
         TcpChecker checker = new TcpChecker();
         CheckResult sonuc = checker.check("google.com", 443, 3000);
         System.out.println(sonuc);
-        CheckResult sonuc2 = checker.check("google.com", 12345, 3000);
-        System.out.println(sonuc2);
-
         }
     @Bean
     CommandLineRunner runSequential(HealthCheckService service) {
-        return args -> service.checkAllDevicesSequential();
+        return args -> service.checkAllDevices();
     }
-}
+
+    }

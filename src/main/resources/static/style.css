@@ -1,0 +1,219 @@
+
+/* Sayfanın genel ayarları */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sayfanın arka planı ve yazı tipi */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Dashboard'ın ana kapsayıcısı */
+.dashboard {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 25px;
+}
+
+/* Üst başlık alanı */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    font-size: 28px;
+    color: #0f172a;
+}
+
+.header p {
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.last-update {
+    font-size: 13px;
+    color: #64748b;
+}
+
+
+/* Genel özet bölümü */
+.summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.summary-item {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-left: 5px solid #94a3b8;
+}
+
+.summary-label {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.summary-value {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* Özet durum renkleri */
+.summary-item.up {
+    border-left-color: #16a34a;
+}
+
+.summary-item.degraded {
+    border-left-color: #f59e0b;
+}
+
+.summary-item.down {
+    border-left-color: #dc2626;
+}
+
+
+/* Cihaz grupları */
+.device-group {
+    margin-bottom: 35px;
+}
+
+.device-group h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+    color: #334155;
+}
+
+
+/* Kartların yerleşimi */
+.device-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+
+/* Ortak cihaz kartı tasarımı */
+.device-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    border-left: 5px solid #94a3b8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* Kartın başlık ve durum alanı */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.card-header h3 {
+    font-size: 16px;
+}
+
+/* IP adresi */
+.ip-address {
+    color: #64748b;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+
+/* Kontrol sonuçları */
+.checks {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.checks p {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.checks span {
+    color: #64748b;
+}
+
+.checks strong {
+    color: #334155;
+}
+
+
+/* Durum etiketleri */
+.status-badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+
+/* UP renkleri */
+.up-card {
+    border-left-color: #16a34a;
+}
+
+.status-badge.up {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+
+/* DEGRADED renkleri */
+.degraded-card {
+    border-left-color: #f59e0b;
+}
+
+.status-badge.degraded {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+
+/* DOWN renkleri */
+.down-card {
+    border-left-color: #dc2626;
+}
+
+.status-badge.down {
+    background-color: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* Dar ekranlarda kartları alt alta yerleştir */
+@media (max-width: 700px) {
+
+    .summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .device-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}

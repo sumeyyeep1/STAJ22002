@@ -1,145 +1,144 @@
+healthboard:
+ devices:
+  - name: Test-Server-01
+    group: Test
+    host: 192.0.2.1
+    port: 8080
+    url: http://server01.invalid/health
+    check-types:
+      - PING
+      - TCP
+      - HTTP
 
-      healthboard:
-        devices:
-          - name: Test-Server-01
-            group: Test
-            host: 192.0.2.1
-            port: 8080
-            url: http://server01.invalid/health
-            check-types:
-              - PING
-              - TCP
-              - HTTP
+  - name: Test-Server-02
+    group: Test
+    host: 192.0.2.2
+    port: 8080
+    url: http://server02.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-02
-            group: Test
-            host: 192.0.2.2
-            port: 8080
-            url: http://server02.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-03
+    group: Test
+    host: 192.0.2.3
+    port: 8080
+    url: http://server03.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-03
-            group: Test
-            host: 192.0.2.3
-            port: 8080
-            url: http://server03.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-04
+    group: Test
+    host: 192.0.2.4
+    port: 8080
+    url: http://server04.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-04
-            group: Test
-            host: 192.0.2.4
-            port: 8080
-            url: http://server04.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-05
+    group: Test
+    host: 192.0.2.5
+    port: 8080
+    url: http://server05.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-05
-            group: Test
-            host: 192.0.2.5
-            port: 8080
-            url: http://server05.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-06
+    group: Test
+    host: 192.0.2.6
+    port: 8080
+    url: http://server06.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-06
-            group: Test
-            host: 192.0.2.6
-            port: 8080
-            url: http://server06.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-07
+    group: Test
+    host: 192.0.2.7
+    port: 8080
+    url: http://server07.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-07
-            group: Test
-            host: 192.0.2.7
-            port: 8080
-            url: http://server07.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-08
+    group: Test
+    host: 192.0.2.8
+    port: 8080
+    url: http://server08.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-08
-            group: Test
-            host: 192.0.2.8
-            port: 8080
-            url: http://server08.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-09
+    group: Test
+    host: 192.0.2.9
+    port: 8080
+    url: http://server09.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-09
-            group: Test
-            host: 192.0.2.9
-            port: 8080
-            url: http://server09.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-10
+    group: Test
+    host: 192.0.2.10
+    port: 8080
+    url: http://server10.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-10
-            group: Test
-            host: 192.0.2.10
-            port: 8080
-            url: http://server10.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-11
+    group: Test
+    host: 198.51.100.1
+    port: 8080
+    url: http://server11.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-11
-            group: Test
-            host: 198.51.100.1
-            port: 8080
-            url: http://server11.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-12
+    group: Test
+    host: 198.51.100.2
+    port: 8080
+    url: http://server12.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-12
-            group: Test
-            host: 198.51.100.2
-            port: 8080
-            url: http://server12.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-13
+    group: Test
+    host: 198.51.100.3
+    port: 8080
+    url: http://server13.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-13
-            group: Test
-            host: 198.51.100.3
-            port: 8080
-            url: http://server13.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-14
+    group: Test
+    host: 198.51.100.4
+    port: 8080
+    url: http://server14.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-14
-            group: Test
-            host: 198.51.100.4
-            port: 8080
-            url: http://server14.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-15
+    group: Test
+    host: 198.51.100.5
+    port: 8080
+    url: http://server15.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-15
-            group: Test
-            host: 198.51.100.5
-            port: 8080
-            url: http://server15.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-16
+    group: Test
+    host: 203.0.113.1
+    port: 8080
+    url: http://server16.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-16
-            group: Test
-            host: 203.0.113.1
-            port: 8080
-            url: http://server16.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-17
+    group: Test
+    host: 203.0.113.2
+    port: 8080
+    url: http://server17.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-17
-            group: Test
-            host: 203.0.113.2
-            port: 8080
-            url: http://server17.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-18
+    group: Test
+    host: 203.0.113.3
+    port: 8080
+    url: http://server18.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-18
-            group: Test
-            host: 203.0.113.3
-            port: 8080
-            url: http://server18.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-19
+    group: Test
+    host: 203.0.113.4
+    port: 8080
+    url: http://server19.invalid/health
+    check-types: [ PING, TCP, HTTP ]
 
-          - name: Test-Server-19
-            group: Test
-            host: 203.0.113.4
-            port: 8080
-            url: http://server19.invalid/health
-            check-types: [ PING, TCP, HTTP ]
-
-          - name: Test-Server-20
-            group: Test
-            host: 203.0.113.5
-            port: 8080
-            url: http://server20.invalid/health
-            check-types: [ PING, TCP, HTTP ]
+  - name: Test-Server-20
+    group: Test
+    host: 203.0.113.5
+    port: 8080
+    url: http://server20.invalid/health
+    check-types: [ PING, TCP, HTTP ]

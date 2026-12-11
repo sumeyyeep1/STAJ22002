@@ -25,6 +25,7 @@ public class HttpChecker {
             int statusCode = response.statusCode();
             boolean success = statusCode >= 200 && statusCode < 300; // durum kodu 200 300 arasında ise true değilse false olur
             long responseTime = System.currentTimeMillis() - startTime;
+
             return new CheckResult(
                     CheckType.HTTP,
                     url,

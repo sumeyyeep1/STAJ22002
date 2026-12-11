@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Healthboard - Network Monitoring</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sayfa başlığı -->
+    <header class="header">
+        <div>
+            <h1>Healthboard</h1>
+            <p>Network Monitoring Dashboard</p>
+        </div>
+
+        <div class="last-update">
+            Son güncelleme:
+            <span id="last-update">Henüz güncellenmedi</span>
+        </div>
+    </header>
+
+
+    <!-- Genel cihaz durumları -->
+    <section class="summary">
+
+        <div class="summary-item">
+            <span class="summary-label">Toplam Cihaz</span>
+            <span class="summary-value" id="total-devices">0</span>
+        </div>
+
+        <div class="summary-item up">
+            <span class="summary-label">UP</span>
+            <span class="summary-value" id="up-count">0</span>
+        </div>
+
+        <div class="summary-item degraded">
+            <span class="summary-label">DEGRADED</span>
+            <span class="summary-value" id="degraded-count">0</span>
+        </div>
+
+        <div class="summary-item down">
+            <span class="summary-label">DOWN</span>
+            <span class="summary-value" id="down-count">0</span>
+        </div>
+
+    </section>
+
+
+    <!-- Cihaz kartları JavaScript tarafından oluşturulacak -->
+    <section class="device-group">
+
+        <h2>Cihazlar</h2>
+
+        <div class="device-grid" id="device-container">
+            <!-- app.js içerisindeki renderDevices() fonksiyonu
+                 API'den gelen cihazlar için kartları buraya ekleyecek. -->
+        </div>
+
+    </section>
+
+</div>
+
+<!-- JavaScript dosyası -->
+<script src="app.js"></script>
+
+</body>
+</html>

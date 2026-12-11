@@ -11,10 +11,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit;
+import java.util.concurrent.*;
 
 @Service
 public class HealthCheckService {
@@ -66,17 +63,23 @@ public DeviceHealth getDeviceByName(String name){
     private DeviceHealth checkDevice(DeviceSettings device) {
         long startTime = System.currentTimeMillis();
         List<CheckResult> checks = new ArrayList<>();
-
+ExecutorService service = Executors.newVirtualThreadPerTaskExecutor();
         for (CheckType checkType : device.checkTypes()) {
+
             switch (checkType) {   //checktype türüne göre ilgili kontrolü çalıştırır.
 
                 case PING:
-                    checks.add(
-                            pingChecker.check(device.host(), TIMEOUT)
-                    );
+                     service.submit(() -> {
+                        checks.add(
+                                pingChecker.check(device.host(), TIMEOUT)
+                        );
+                    });
+
                     break;
 
                 case TCP:
+                        // işlemler thrade yapılmak üzere gönderilir. ve sonuç checks listesine eklenir.
+                    service.submit(() -> {
                     checks.add(
                             tcpChecker.check(
                                     device.host(),
@@ -84,16 +87,26 @@ public DeviceHealth getDeviceByName(String name){
                                     TIMEOUT
                             )
                     );
+                    });
                     break;
 
                 case HTTP:
+                    service.submit(() -> {
                     checks.add(
                             httpChecker.check(device.url(), TIMEOUT)
                     );
+                    });
                     break;
             }
         }
 
+        try {
+            service.shutdown();
+            service.awaitTermination(30, TimeUnit.SECONDS);
+            checks.forEach(System.out::println); // checks sonuçlarını her cihaz için terminale yazdırırız.
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
         // Bütün kontroller tamamlandıktan sonra genel durum hesaplanır.
         DeviceStatus status = calculateStatus(checks);
 
@@ -115,12 +128,21 @@ public DeviceHealth getDeviceByName(String name){
     //@Scheduled(fixedDelay = 15000) // 15 sn aralıklarla çalışmasını sağlar.
     public void checkAllDevices() throws InterruptedException {
 //Sabit 3 thread oluşturdu.
-       // ExecutorService executorService = Executors.newFixedThreadPool(3);
-        //Her görev için ayrı thread oluşturdu.
+       /* ExecutorService executorService = Executors.newFixedThreadPool(3);
+        Her görev için ayrı thread oluşturdu.*/
+        List<DeviceSettings> devices = deviceProperties.devices();
+        if (devices == null) {
+            System.out.println("HATA: Cihaz listesi yüklenemedi (null).");
+            return;
+        }
+        if (devices.isEmpty()) {
+            System.out.println("Yapılandırma dosyasında cihaz bulunamadı.");
+            return;
+        }
+
         ExecutorService executorService =
                 Executors.newVirtualThreadPerTaskExecutor();
         long startTime = System.currentTimeMillis(); // işlemin başladığı andaki zaman ms cinsinden verir
-
 
 
         for (DeviceSettings device : deviceProperties.devices()) // devices listesindeki elemanları dolaşır.
@@ -143,7 +165,7 @@ public DeviceHealth getDeviceByName(String name){
 // burada tüm cihazlara görev gönderdikten sonra geçen süre ölçülür sadece, cihaz kontrollerinin bitmesi beklenmez.
         System.out.println("----------"+ (endTime - startTime));
     }
-    public void checkAllDevicesSequential() {
+  /*  public void checkAllDevicesSequential() {
         long startTime = System.nanoTime();
 
         for (DeviceSettings device : deviceProperties.devices()) {
@@ -159,7 +181,7 @@ public DeviceHealth getDeviceByName(String name){
         System.out.println("Sequential duration: "
                 + (endTime - startTime) / 1_000_000 + " ms");
     }
-
+*/
     // Tüm cihaz bilgileri listeye aktarılır.
     public  List<DeviceHealth> getAllDeviceStatuses() {
         return List.copyOf(deviceStatuses.values());
